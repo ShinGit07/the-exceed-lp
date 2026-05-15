@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE EXCEED | 30代からの本気。落とすの先へ。</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;700&family=Roboto:wght@700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --rich-black: #0A0A0A;
+            --accent-gold: #B8962E;
+            --accent-gold-hover: #D4A832;
+            --neon-glow: rgba(224, 215, 255, 0.4);
+            --off-white: #f5f5f5;
+        }
+
+        body {
+            background-color: var(--rich-black);
+            color: #FFFFFF;
+            font-family: 'Noto Sans JP', sans-serif;
+            overflow-x: hidden;
+            font-weight: 300;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-roboto {
+            font-family: 'Roboto', 'Noto Sans JP', sans-serif;
+            font-weight: 700;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        nav.scrolled {
+            background-color: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        /* CTA Buttons */
+        .btn-cta {
+            background-color: var(--accent-gold);
+            color: #000;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-cta:hover {
+            background-color: var(--accent-gold-hover) !important;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px -5px rgba(184, 150, 46, 0.4);
+        }
+
+        .glow-card {
+            position: relative;
+            background: #111;
+            border-radius: 24px;
+            padding: 1px;
+            overflow: hidden;
+        }
+
+        .glow-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, transparent, transparent, var(--neon-glow));
+            animation: rotate 6s linear infinite;
+        }
+
+        .glow-card::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            background: #0A0A0A;
+            border-radius: 23px;
+            z-index: 1;
+        }
+
+        .glow-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* FAQ Accordion */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease;
+        }
+
+        .faq-item.active .faq-content {
+            max-height: 500px;
+            padding-bottom: 2rem;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(0deg, rgba(10, 10, 10, 1) 0%, rgba(10, 10, 10, 0.4) 50%, rgba(10, 10, 10, 0.7) 100%);
+        }
+
+        .stat-number {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 900;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+        }
+
+        /* Mobile Menu Transitions */
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        #mobile-menu.active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 px-6 py-6 lg:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-2xl font-black tracking-tighter text-white z-50">
+                THE EXCEED
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-10 items-center text-xs tracking-[0.3em] uppercase font-bold">
+                <a href="#about" class="hover:text-gray-400 transition">About</a>
+                <a href="#results" class="hover:text-gray-400 transition">Results</a>
+                <a href="#price" class="hover:text-gray-400 transition">Price</a>
+                <a href="#contact" class="px-8 py-3 rounded-full btn-cta text-sm">無料体験予約</a>
+            </div>
+
+            <!-- Hamburger Button -->
+            <button id="menu-toggle" class="md:hidden relative z-50 p-2 focus:outline-none">
+                <div id="hamburger" class="w-6 h-5 flex flex-col justify-between">
+                    <span class="w-full h-0.5 bg-white transition-all duration-300 origin-left"></span>
+                    <span class="w-full h-0.5 bg-white transition-all duration-300"></span>
+                    <span class="w-full h-0.5 bg-white transition-all duration-300 origin-left"></span>
+                </div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Overlay Menu -->
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-[#0a0a0a] z-40 flex flex-col items-center justify-center -translate-y-full md:hidden">
+        <div class="flex flex-col space-y-10 items-center text-[#f5f5f5] text-xl font-bold tracking-[0.4em] uppercase">
+            <a href="#about" class="mobile-link">About</a>
+            <a href="#results" class="mobile-link">Results</a>
+            <a href="#price" class="mobile-link">Price</a>
+            <a href="#contact"
+                class="mobile-link px-10 py-4 rounded-full btn-cta text-black tracking-normal">無料体験を予約する</a>
+        </div>
+    </div>
+
+    <section
+        class="relative min-h-screen flex items-center justify-center overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-32">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1920&auto=format&fit=crop"
+                alt="Hero Background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+            <h1 class="reveal text-4xl md:text-7xl lg:text-8xl font-black mb-10 leading-[1.1] tracking-tight">
+                「意志」に頼るダイエットは、<br class="hidden md:block">
+                もう終わりに。
+            </h1>
+            <p
+                class="reveal text-gray-300 text-base md:text-lg mb-16 tracking-widest font-light max-w-3xl mx-auto leading-relaxed">
+                多忙を極めるあなたのライフスタイルを徹底解析。<br class="hidden md:block">
+                30〜40代の身体に最適化されたロジカルなアプローチが、<br class="hidden md:block">
+                過去すべての挫折を、今回で「一生モノの成功」に変える。
+            </p>
+
+            <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-6 mb-16 max-w-4xl mx-auto">
+                <div class="relative p-[1px] rounded-2xl overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-transparent via-[var(--neon-glow)] to-transparent animate-[rotate_8s_linear_infinite]">
+                    </div>
+                    <div
+                        class="relative bg-black/60 backdrop-blur-xl px-4 py-10 rounded-2xl border border-white/10 flex flex-col items-center">
+                        <span class="text-white text-5xl md:text-6xl stat-number">500<span
+                                class="text-sm ml-1 font-bold">名+</span></span>
+                        <span class="text-xs tracking-[0.3em] text-gray-500 uppercase mt-4 font-bold">累計実績</span>
+                    </div>
+                </div>
+                <div class="relative p-[1px] rounded-2xl overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-transparent via-[var(--neon-glow)] to-transparent animate-[rotate_8s_linear_infinite]">
+                    </div>
+                    <div
+                        class="relative bg-black/60 backdrop-blur-xl px-4 py-10 rounded-2xl border border-white/10 flex flex-col items-center">
+                        <span class="text-white text-5xl md:text-6xl stat-number">-8<span
+                                class="text-sm ml-1 font-bold">kg</span></span>
+                        <span class="text-xs tracking-[0.3em] text-gray-500 uppercase mt-4 font-bold">平均達成</span>
+                    </div>
+                </div>
+                <div class="relative p-[1px] rounded-2xl overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-transparent via-[var(--neon-glow)] to-transparent animate-[rotate_8s_linear_infinite]">
+                    </div>
+                    <div
+                        class="relative bg-black/60 backdrop-blur-xl px-4 py-10 rounded-2xl border border-white/10 flex flex-col items-center">
+                        <span class="text-white text-5xl md:text-6xl stat-number">98<span
+                                class="text-sm ml-1 font-bold">%</span></span>
+                        <span class="text-xs tracking-[0.3em] text-gray-500 uppercase mt-4 font-bold">満足度</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <a href="#contact"
+                    class="inline-block px-14 py-5 rounded-full text-lg font-bold btn-cta uppercase tracking-wider">
+                    無料体験を予約する
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 px-6 bg-[#0F0F0F]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-24">
+                <h2 class="reveal text-3xl md:text-4xl lg:text-5xl font-black mb-6 uppercase tracking-tighter">OUR STRENGTH</h2>
+                <div class="reveal w-20 h-[2px] bg-white mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <div
+                    class="reveal stagger-item bg-[#161616] p-12 rounded-3xl border border-white/5 hover:border-white/20 transition-all duration-500">
+                    <div class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mb-10">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6">30-40代特化の持続型</h3>
+                    <p class="text-gray-400 leading-relaxed font-light">
+                        代謝の低下や忙しいライフスタイルを考慮した独自の科学的アプローチ。無理な食事制限ではなく「続く」を設計します。
+                    </p>
+                </div>
+                <div
+                    class="reveal stagger-item bg-[#161616] p-12 rounded-3xl border border-white/5 hover:border-white/20 transition-all duration-500">
+                    <div class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mb-10">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6">柔軟な都度払い制</h3>
+                    <p class="text-gray-400 leading-relaxed font-light">
+                        多忙なエグゼクティブのために。月額制だけでなく、必要な時に通える都度払いも完備。ライフスタイルに寄り添います。
+                    </p>
+                </div>
+                <div
+                    class="reveal stagger-item bg-[#161616] p-12 rounded-3xl border border-white/5 hover:border-white/20 transition-all duration-500">
+                    <div class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mb-10">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6">完全プライベート空間</h3>
+                    <p class="text-gray-400 leading-relaxed font-light">
+                        誰にも会わず自分だけに集中できる。最新機器を揃えた上質なプライベート個室で、心身ともに磨き上げます。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="results" class="py-32 px-6 bg-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-24">
+                <h2 class="reveal text-3xl md:text-4xl lg:text-5xl font-black mb-6 uppercase tracking-tighter">VOICE & RESULTS</h2>
+                <div class="reveal w-20 h-[2px] bg-white mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div
+                    class="reveal stagger-item bg-[#0F0F0F] rounded-[40px] p-10 border border-white/5 flex flex-col h-full hover:border-white/20 transition-all">
+                    <div class="flex-grow">
+                        <div class="mb-10">
+                            <span class="text-[11px] text-gray-500 font-bold tracking-[0.2em] uppercase">Weight
+                                Loss</span>
+                            <p class="text-white font-black text-5xl italic mt-3">-12.4<span
+                                    class="text-lg ml-1 not-italic">kg</span></p>
+                        </div>
+                        <h3 class="text-xl font-bold mb-6">「仕事の集中力が劇的に向上しました」</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-10 font-light">
+                            会食事情に合わせた食事提案のおかげで、体が軽くなり午後の会議の集中力が以前とは段違いです。
+                        </p>
+                    </div>
+                    <div class="pt-8 border-t border-white/10 flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-[10px] font-bold">
+                            USER</div>
+                        <div>
+                            <p class="font-bold text-sm">田中 健一 様 (38歳)</p>
+                            <p class="text-[11px] text-gray-500 uppercase tracking-widest">IT企業経営者</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="reveal stagger-item bg-[#0F0F0F] rounded-[40px] p-10 border border-white/5 flex flex-col h-full hover:border-white/20 transition-all">
+                    <div class="flex-grow">
+                        <div class="mb-10">
+                            <span class="text-[11px] text-gray-500 font-bold tracking-[0.2em] uppercase">Body Fat</span>
+                            <p class="text-white font-black text-5xl italic mt-3">-8.0<span
+                                    class="text-lg ml-1 not-italic">%</span></p>
+                        </div>
+                        <h3 class="text-xl font-bold mb-6">「最高級のスーツを着こなす自分へ」</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-10 font-light">
+                            完全個室なので、人の目を気にせず追い込めるのが魅力。鏡を見るのが楽しくなりました。
+                        </p>
+                    </div>
+                    <div class="pt-8 border-t border-white/10 flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-[10px] font-bold">
+                            USER</div>
+                        <div>
+                            <p class="font-bold text-sm">佐藤 麻衣 様 (42歳)</p>
+                            <p class="text-[11px] text-gray-500 uppercase tracking-widest">コンサルタント</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="reveal stagger-item bg-[#0F0F0F] rounded-[40px] p-10 border border-white/5 flex flex-col h-full hover:border-white/20 transition-all">
+                    <div class="flex-grow">
+                        <div class="mb-10">
+                            <span
+                                class="text-[11px] text-gray-500 font-bold tracking-[0.2em] uppercase">Performance</span>
+                            <p class="text-white font-black text-5xl italic mt-3">-15.2<span
+                                    class="text-lg ml-1 not-italic">kg</span></p>
+                        </div>
+                        <h3 class="text-xl font-bold mb-6">「一生モノの習慣が手に入った」</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-10 font-light">
+                            何度も挫折してきましたが、ここは違いました。正しいフォームを学び、卒業後も体型を維持しています。
+                        </p>
+                    </div>
+                    <div class="pt-8 border-t border-white/10 flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-[10px] font-bold">
+                            USER</div>
+                        <div>
+                            <p class="font-bold text-sm">高橋 誠 様 (45歳)</p>
+                            <p class="text-[11px] text-gray-500 uppercase tracking-widest">金融系マネージャー</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal mt-20 text-center">
+                <a href="#contact"
+                    class="inline-block px-14 py-5 rounded-full text-lg font-bold btn-cta uppercase tracking-wider">
+                    無料体験を予約する
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="price" class="py-32 px-6 bg-[#0A0A0A]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-24">
+                <h2 class="reveal text-3xl md:text-4xl lg:text-5xl font-black mb-6 uppercase tracking-tighter">PRICE PLAN</h2>
+                <div class="reveal w-20 h-[2px] bg-white mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <div
+                    class="reveal stagger-item flex flex-col bg-[#111] rounded-[40px] p-12 border border-white/5 hover:border-white/20 transition-all">
+                    <div class="mb-10">
+                        <span
+                            class="inline-block px-4 py-1 bg-white text-black text-[11px] font-bold rounded-full mb-6 uppercase tracking-widest">Standard</span>
+                        <h3 class="text-3xl font-bold mb-3">月額プラン</h3>
+                        <p class="text-gray-500 text-sm">週2回で確実に変える</p>
+                    </div>
+                    <div class="mb-12">
+                        <p class="text-4xl md:text-6xl font-black italic">¥88,000<span
+                                class="text-xl font-normal ml-3 not-italic text-gray-500">/ 月</span></p>
+                    </div>
+                    <ul class="space-y-5 mb-12 text-gray-300">
+                        <li class="flex items-center gap-4"><svg class="w-5 h-5 text-white" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7"></path>
+                            </svg> 月8回のパーソナル指導</li>
+                        <li class="flex items-center gap-4"><svg class="w-5 h-5 text-white" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7"></path>
+                            </svg> 24時間LINE食事サポート</li>
+                        <li class="flex items-center gap-4"><svg class="w-5 h-5 text-white" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7"></path>
+                            </svg> ウェア・タオル貸出無料</li>
+                    </ul>
+                    <a href="#contact"
+                        class="block w-full py-5 text-center rounded-full font-bold btn-cta mt-auto">このプランで申し込む</a>
+                </div>
+                <div
+                    class="reveal stagger-item flex flex-col bg-[#111] rounded-[40px] p-12 border border-white/5 hover:border-white/20 transition-all">
+                    <div class="mb-10">
+                        <span
+                            class="inline-block px-4 py-1 bg-white/10 text-white text-[11px] font-bold rounded-full mb-6 uppercase tracking-widest">Flexible</span>
+                        <h3 class="text-3xl font-bold mb-3">都度払いチケット</h3>
+                        <p class="text-gray-500 text-sm">忙しい時期に合わせて通う</p>
+                    </div>
+                    <div class="mb-12">
+                        <p class="text-4xl md:text-6xl font-black italic">¥12,000<span
+                                class="text-xl font-normal ml-3 not-italic text-gray-500">/ 回</span></p>
+                    </div>
+                    <ul class="space-y-5 mb-12 text-gray-300">
+                        <li class="flex items-center gap-4"><svg class="w-5 h-5 text-white" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7"></path>
+                            </svg> 期限なしの回数券対応</li>
+                        <li class="flex items-center gap-4"><svg class="w-5 h-5 text-white" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7"></path>
+                            </svg> 忙しい週は0回でもOK</li>
+                        <li class="flex items-center gap-4"><svg class="w-5 h-5 text-white" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7"></path>
+                            </svg> ウェア・タオル貸出無料</li>
+                    </ul>
+                    <a href="#contact"
+                        class="block w-full py-5 text-center rounded-full font-bold border border-white/20 text-white hover:bg-white hover:text-black transition-all mt-auto">チケットを購入する</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="trainer" class="py-32 px-6 bg-[#0F0F0F]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-24">
+                <h2 class="reveal text-3xl md:text-4xl lg:text-5xl font-black mb-6 uppercase tracking-tighter">THE PROFESSIONALS
+                </h2>
+                <div class="reveal w-20 h-[2px] bg-white mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="reveal stagger-item glow-card">
+                    <div class="glow-content">
+                        <div class="overflow-hidden rounded-2xl mb-8 aspect-[4/5] bg-gray-900 border border-white/5">
+                            <img src="images/trainer1_sato.jpg"
+                                alt="Trainer 佐藤"
+                                class="w-full h-full object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-700">
+                        </div>
+                        <p class="text-white/40 font-bold text-[11px] mb-2 uppercase tracking-[0.3em]">Chief Trainer</p>
+                        <h3 class="text-2xl font-bold mb-4">佐藤 大介</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed font-light">
+                            日本代表クラスのボディメイク実績。30代以上の身体構造を科学的に分析し、最短の結果を導きます。
+                        </p>
+                    </div>
+                </div>
+                <div class="reveal stagger-item glow-card">
+                    <div class="glow-content">
+                        <div class="overflow-hidden rounded-2xl mb-8 aspect-[4/5] bg-gray-900 border border-white/5">
+                            <img src="images/trainer2_takahashi.jpg"
+                                alt="Trainer 高橋"
+                                class="w-full h-full object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-700">
+                        </div>
+                        <p class="text-white/40 font-bold text-[11px] mb-2 uppercase tracking-[0.3em]">Nutritionist</p>
+                        <h3 class="text-2xl font-bold mb-4">高橋 絵里</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed font-light">
+                            管理栄養士。会食や多忙なビジネスシーンでも「太らない食べ方」を論理的にアドバイスします。
+                        </p>
+                    </div>
+                </div>
+                <div class="reveal stagger-item glow-card">
+                    <div class="glow-content">
+                        <div class="overflow-hidden rounded-2xl mb-8 aspect-[4/5] bg-gray-900 border border-white/5">
+                            <img src="images/trainer3_ito.jpg"
+                                alt="Trainer 伊藤"
+                                class="w-full h-full object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-700">
+                        </div>
+                        <p class="text-white/40 font-bold text-[11px] mb-2 uppercase tracking-[0.3em]">Medical Expert
+                        </p>
+                        <h3 class="text-2xl font-bold mb-4">伊藤 誠</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed font-light">
+                            理学療法士資格保有。姿勢改善から怪我のない効率的なトレーニングまで、医療視点でサポート。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="flow" class="py-32 px-6 bg-[#0A0A0A]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-24">
+                <h2 class="reveal text-3xl md:text-4xl lg:text-5xl font-black mb-6 uppercase tracking-tighter">TRIAL FLOW</h2>
+                <div class="reveal w-20 h-[2px] bg-white mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div
+                    class="reveal stagger-item bg-[#111] p-12 rounded-[40px] border border-white/5 relative overflow-hidden group">
+                    <div class="absolute -top-6 -right-6 text-9xl font-black text-white/5 italic">01</div>
+                    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-10 shadow-lg">
+                        <span class="text-black font-black">1</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6">カウンセリング<br><span
+                            class="text-xs font-normal text-gray-500 tracking-widest">(30分)</span></h3>
+                    <p class="text-gray-400 text-sm font-light">現状の悩み、過去の挫折を伺い、あなた専用の身体設計図を描きます。</p>
+                </div>
+                <div class="reveal stagger-item glow-card">
+                    <div class="glow-content">
+                        <div class="absolute -top-6 -right-6 text-9xl font-black text-white/5 italic">02</div>
+                        <div
+                            class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-10 shadow-xl shadow-white/10">
+                            <span class="text-black font-black">2</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-6">体験トレーニング<br><span
+                                class="text-xs font-normal text-gray-500 tracking-widest">(60分)</span></h3>
+                        <p class="text-gray-300 text-sm font-light leading-relaxed">
+                            解剖学に基づいたプロの指導を体感。怪我をしない、無駄を削ぎ落としたフォームを伝授。</p>
+                    </div>
+                </div>
+                <div
+                    class="reveal stagger-item bg-[#111] p-12 rounded-[40px] border border-white/5 relative overflow-hidden">
+                    <div class="absolute -top-6 -right-6 text-9xl font-black text-white/5 italic">03</div>
+                    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-10 shadow-lg">
+                        <span class="text-black font-black">3</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6">プランのご提案</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">目標を照らし合わせ、最適な頻度・プランを提案。無理な勧誘は一切ありません。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-32 px-6 bg-black">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-24">
+                <h2 class="reveal text-3xl md:text-4xl lg:text-5xl font-black mb-6 uppercase tracking-tighter">FAQ</h2>
+                <div class="reveal w-20 h-[2px] bg-white mx-auto"></div>
+            </div>
+
+            <div class="space-y-6">
+                <div
+                    class="reveal faq-item border border-white/5 bg-[#111] rounded-3xl overflow-hidden transition-all duration-300">
+                    <button class="w-full p-8 md:px-12 flex justify-between items-center text-left focus:outline-none"
+                        onclick="toggleFaq(this)">
+                        <span class="text-lg font-bold">運動経験が全くないのですが、大丈夫でしょうか？</span>
+                        <svg class="faq-icon w-6 h-6 transition-transform duration-300" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </button>
+                    <div class="faq-content">
+                        <div
+                            class="px-8 md:px-12 pb-8 text-gray-400 leading-relaxed font-light border-t border-white/5 pt-6">
+                            会員様の約7割が初心者の方です。解剖学に基づき、お一人おひとりの体力レベルに合わせて無理のない指導を行いますのでご安心ください。
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="reveal faq-item border border-white/5 bg-[#111] rounded-3xl overflow-hidden transition-all duration-300">
+                    <button class="w-full p-8 md:px-12 flex justify-between items-center text-left focus:outline-none"
+                        onclick="toggleFaq(this)">
+                        <span class="text-lg font-bold">会食が多いのですが、食事制限は厳しいですか？</span>
+                        <svg class="faq-icon w-6 h-6 transition-transform duration-300" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </button>
+                    <div class="faq-content">
+                        <div
+                            class="px-8 md:px-12 pb-8 text-gray-400 leading-relaxed font-light border-t border-white/5 pt-6">
+                            外食メニューの選び方や、翌日の調整方法を具体的にアドバイスします。ビジネスパフォーマンスを落とさず、生活習慣に組み込める設計をご提案します。
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="reveal faq-item border border-white/5 bg-[#111] rounded-3xl overflow-hidden transition-all duration-300">
+                    <button class="w-full p-8 md:px-12 flex justify-between items-center text-left focus:outline-none"
+                        onclick="toggleFaq(this)">
+                        <span class="text-lg font-bold">忙しくて定期的に通えるか不安です。</span>
+                        <svg class="faq-icon w-6 h-6 transition-transform duration-300" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </button>
+                    <div class="faq-content">
+                        <div
+                            class="px-8 md:px-12 pb-8 text-gray-400 leading-relaxed font-light border-t border-white/5 pt-6">
+                            「都度払いチケット」をご利用いただければ、ご自身の予定に合わせて柔軟に通うことが可能です。忙しい週は0回、余裕がある週は3回など、自在に調整できます。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 px-6 bg-black">
+        <div class="max-w-4xl mx-auto bg-[#0a0a0a] p-8 md:p-20 rounded-[60px] border border-white/10">
+            <div class="text-center mb-16">
+                <h2 class="reveal text-3xl md:text-4xl font-black mb-6 uppercase tracking-tighter">FREE TRIAL</h2>
+                <p class="reveal text-gray-500 font-light tracking-widest text-sm">60分の無料体験で、あなたの「可能性」を確信してください。</p>
+            </div>
+
+            <form class="reveal grid md:grid-cols-2 gap-8">
+                <input type="text" placeholder="お名前"
+                    class="bg-white/5 border border-white/10 rounded-2xl px-6 py-5 text-white focus:outline-none focus:border-white/40 transition">
+                <input type="email" placeholder="メールアドレス"
+                    class="bg-white/5 border border-white/10 rounded-2xl px-6 py-5 text-white focus:outline-none focus:border-white/40 transition">
+                <textarea rows="4" placeholder="ご相談内容（任意）"
+                    class="md:col-span-2 bg-white/5 border border-white/10 rounded-2xl px-6 py-5 text-white focus:outline-none focus:border-white/40 transition"></textarea>
+                <div class="md:col-span-2 text-center mt-6">
+                    <button type="button"
+                        class="px-20 py-6 rounded-full text-xl font-black btn-cta w-full md:w-auto uppercase tracking-widest">
+                        無料体験を申し込む
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-16 px-6 bg-black border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="text-xl font-black tracking-tighter text-white">THE EXCEED</div>
+            <p class="text-[10px] text-gray-600 font-roboto tracking-[0.2em] uppercase">&copy; 2024 THE EXCEED All
+                Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Logic
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburgerSpans = document.querySelectorAll('#hamburger span');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isOpen = mobileMenu.classList.contains('active');
+            if (isOpen) {
+                mobileMenu.classList.remove('active');
+                mobileMenu.classList.add('-translate-y-full');
+                // Hamburger Icon Reset
+                hamburgerSpans[0].classList.remove('rotate-45', 'translate-y-2');
+                hamburgerSpans[1].classList.remove('opacity-0');
+                hamburgerSpans[2].classList.remove('-rotate-45', '-translate-y-2');
+            } else {
+                mobileMenu.classList.add('active');
+                mobileMenu.classList.remove('-translate-y-full');
+                // Hamburger Icon to X
+                hamburgerSpans[0].classList.add('rotate-45', 'translate-y-2');
+                hamburgerSpans[1].classList.add('opacity-0');
+                hamburgerSpans[2].classList.add('-rotate-45', '-translate-y-2');
+            }
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Navbar Scroll Logic
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        // Intersection Observer for Animations
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    const items = entry.target.querySelectorAll('.stagger-item');
+                    items.forEach((item, index) => {
+                        setTimeout(() => item.classList.add('active'), index * 100);
+                    });
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // FAQ Toggle Logic
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const icon = button.querySelector('.faq-icon');
+            const isActive = item.classList.contains('active');
+
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.classList.remove('active');
+                i.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+            });
+
+            if (!isActive) {
+                item.classList.add('active');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
+</body>
+
+</html>
